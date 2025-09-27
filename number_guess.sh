@@ -8,3 +8,14 @@ if [ ${#username} -gt 22 ]; then
     echo "Username must be 22 characters or less."
     exit 1
 fi
+
+user_exists=$($PSQL "SELECT username FROM users WHERE username='$username'")
+
+if [ -n "$user_exists" ]; then
+    games_played=$($PSQL "SELECT games_played FROM users WHERE username='$username'")
+    best_game=$($PSQL "SELECT best_game FROM users WHERE username='$username'")
+    echo "Welcome back, $username! You have played $games_played games, and your best game took $best_game guesses."
+else
+    echo "Welcome, $username! It looks like this is your first time here."
+    $PSQL "INSERT INTO users (username) VALUES ('$username')" >/dev/null
+fi
