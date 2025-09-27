@@ -37,9 +37,9 @@ while true; do
     if [ "$guess" -eq "$secret_number" ]; then
         break
     elif [ "$guess" -gt "$secret_number" ]; then
-        echo "It'\''s lower than that, guess again:"
+        echo "It's lower than that, guess again:"
     else
-        echo "It'\''s higher than that, guess again:"
+        echo "It's higher than that, guess again:"
     fi
 done
 
