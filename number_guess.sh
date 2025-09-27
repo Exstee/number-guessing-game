@@ -19,3 +19,7 @@ else
     echo "Welcome, $username! It looks like this is your first time here."
     $PSQL "INSERT INTO users (username) VALUES ('$username')" >/dev/null
 fi
+
+secret_number=$(( RANDOM % 1000 + 1 ))
+guess_count=0
+echo "Guess the secret number between 1 and 1000:"
