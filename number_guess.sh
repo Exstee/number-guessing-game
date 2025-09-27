@@ -42,3 +42,14 @@ while true; do
         echo "It'\''s higher than that, guess again:"
     fi
 done
+
+echo "You guessed it in $guess_count tries. The secret number was $secret_number. Nice job!"
+
+$PSQL "UPDATE users SET games_played = games_played + 1 WHERE username='$username'" >/dev/null
+
+current_best=$($PSQL "SELECT best_game FROM users WHERE username='$username'")
+if [ -z "$current_best" ] || [ "$guess_count" -lt "$current_best" ]; then
+    $PSQL "UPDATE users SET best_game = $guess_count WHERE username='$username'" >/dev/null
+fi
+
+$PSQL "INSERT INTO games (username, secret_number, guesses_count) VALUES ('$username', $secret_number, $guess_count)" >/dev/null
